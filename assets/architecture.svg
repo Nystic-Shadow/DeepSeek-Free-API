@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="DeepSeek Proxy Request Flow Architecture">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090f1d"/>
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="wrapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b16"/>
+      <stop offset="100%" stop-color="#0b1222"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+      .dash { stroke-dasharray: 8 8; animation: moveDash 1.4s linear infinite; }
+      .glowPulse { animation: gp 2.4s ease-in-out infinite; }
+      .tok1 { animation: tokGlow 4.5s ease-in-out infinite 0s; }
+      .tok2 { animation: tokGlow 4.5s ease-in-out infinite 1.5s; }
+      .tok3 { animation: tokGlow 4.5s ease-in-out infinite 3.0s; }
+      @keyframes moveDash {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes gp {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 1; }
+      }
+      @keyframes tokGlow {
+        0%, 25%, 100% { stroke: #1e293b; fill: #0f172a; }
+        10% { stroke: #34d399; fill: #062b22; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="308" rx="18" fill="url(#wrapBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="36" class="mono" font-size="12" font-weight="700" fill="#7dd3fc" letter-spacing="1.4">REQUEST PIPELINE &amp; FAILOVER FLOW</text>
+
+  <!-- Connectors -->
+  <path class="dash" d="M276 161 L360 161" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <path class="dash" d="M648 161 L728 161" fill="none" stroke="#818cf8" stroke-width="2.5"/>
+  <path class="dash" d="M936 161 L992 161" fill="none" stroke="#34d399" stroke-width="2.5"/>
+
+  <!-- Moving packet dots -->
+  <circle r="4.5" fill="#38bdf8">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M276,161 L360,161"/>
+  </circle>
+  <circle r="4.5" fill="#a5b4fc">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M648,161 L728,161"/>
+  </circle>
+  <circle r="4.5" fill="#34d399">
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M936,161 L992,161"/>
+  </circle>
+
+  <!-- Column 1: Clients -->
+  <g transform="translate(36, 79)">
+    <rect width="240" height="164" rx="14" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="32" class="sans" font-size="16" font-weight="700" fill="#f8fafc">AI Clients</text>
+    <text x="20" y="52" class="mono" font-size="11" fill="#64748b">OpenAI · Anthropic API</text>
+    <g transform="translate(20, 70)" class="mono" font-size="11.5" fill="#cbd5e1">
+      <rect width="200" height="24" rx="6" fill="#0b1529" stroke="#1e293b"/>
+      <text x="12" y="16">Cline / Roo / OpenCode</text>
+      <rect y="30" width="200" height="24" rx="6" fill="#0b1529" stroke="#1e293b"/>
+      <text x="12" y="46">OpenSky · Cursor</text>
+      <rect y="60" width="200" height="24" rx="6" fill="#0b1529" stroke="#1e293b"/>
+      <text x="12" y="76">Claude Code · SDKs</text>
+    </g>
+  </g>
+
+  <!-- Column 2: Proxy Core -->
+  <g transform="translate(360, 56)">
+    <rect class="glowPulse" width="288" height="210" rx="16" fill="url(#cardBg)" stroke="#818cf8" stroke-width="1.8"/>
+    <text x="22" y="34" class="sans" font-size="17" font-weight="700" fill="#f8fafc">DeepSeek Proxy</text>
+    <text x="22" y="54" class="mono" font-size="11" fill="#a5b4fc">Go · HTTP/2 · Static Binary</text>
+    <g transform="translate(22, 72)" class="mono" font-size="11.5">
+      <rect width="244" height="25" rx="6" fill="#111d36" stroke="#1e3a5f"/>
+      <text x="12" y="16.5" fill="#7dd3fc">1 · Parallel Session + WASM PoW</text>
+      <rect y="32" width="244" height="25" rx="6" fill="#111d36" stroke="#1e3a5f"/>
+      <text x="12" y="48.5" fill="#6ee7b7">2 · Native Vision Upload</text>
+      <rect y="64" width="244" height="25" rx="6" fill="#111d36" stroke="#1e3a5f"/>
+      <text x="12" y="80.5" fill="#f9a8d4">3 · Auto Tool Call Parser</text>
+      <rect y="96" width="244" height="25" rx="6" fill="#111d36" stroke="#1e3a5f"/>
+      <text x="12" y="112.5" fill="#fde68a">4 · Shared Multi-Key Auth</text>
+    </g>
+  </g>
+
+  <!-- Column 3: Rotating Token Pool -->
+  <g transform="translate(728, 79)">
+    <rect width="208" height="164" rx="14" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="32" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Token Pool</text>
+    <text x="20" y="52" class="mono" font-size="11" fill="#64748b">Round-Robin + Cooldown</text>
+    <g transform="translate(20, 68)" class="mono" font-size="11.5" font-weight="600">
+      <rect class="tok1" width="168" height="24" rx="6" stroke-width="1.3"/>
+      <text x="12" y="16" fill="#e2e8f0">Token #1 · reuse</text>
+      <rect class="tok2" y="30" width="168" height="24" rx="6" stroke-width="1.3"/>
+      <text x="12" y="46" fill="#e2e8f0">Token #2 · reuse</text>
+      <rect class="tok3" y="60" width="168" height="24" rx="6" stroke-width="1.3"/>
+      <text x="12" y="76" fill="#e2e8f0">Token #N · failover</text>
+    </g>
+  </g>
+
+  <!-- Column 4: Upstream -->
+  <g transform="translate(992, 99)">
+    <rect width="172" height="124" rx="14" fill="url(#cardBg)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="86" y="42" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#f8fafc">DeepSeek</text>
+    <text x="86" y="64" text-anchor="middle" class="mono" font-size="11" fill="#6ee7b7">chat.deepseek.com</text>
+    <text x="86" y="88" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">SSE + VISION</text>
+    <text x="86" y="106" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">113–175+ tok/s</text>
+  </g>
+
+  <text x="36" y="290" class="mono" font-size="10.5" fill="#64748b">Stateless edit_message reuse (up to 6 turns) · Zero cross-user context leakage · Automatic INVALID_TOKEN / 429 cooldown</text>
+</svg>

@@ -1,0 +1,9 @@
+deepseek-proxy
+deepseek
+cookies.json
+reference/
+.env
+.env.*
+!.env.example
+deepseek-proxy.exe
+cookies.*.json

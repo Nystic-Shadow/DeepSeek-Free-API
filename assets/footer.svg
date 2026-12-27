@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128" role="img" aria-label="MIT Licensed — Developed by Nystic Shadow">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#0a1224"/>
+      <stop offset="100%" stop-color="#060912"/>
+    </linearGradient>
+    <linearGradient id="fline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="40%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="creditGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+      .wave { animation: wv 6s ease-in-out infinite; }
+      .dot { animation: dp 2.2s ease-in-out infinite; }
+      @keyframes wv {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-24px); }
+      }
+      @keyframes dp {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+    </style>
+    <clipPath id="fclip">
+      <rect width="1200" height="128" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fclip)">
+    <rect width="1200" height="128" fill="url(#fbg)"/>
+    <rect width="1200" height="2" fill="url(#fline)"/>
+
+    <!-- Subtle animated wave -->
+    <path class="wave" d="M-20 88 Q 220 52, 480 84 T 980 78 T 1280 90 L 1280 140 L -20 140 Z" fill="#172554" opacity="0.28"/>
+
+    <!-- Left: MIT License badge -->
+    <g transform="translate(36, 46)">
+      <rect width="186" height="36" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.38"/>
+      <circle class="dot" cx="19" cy="18" r="4" fill="#34d399"/>
+      <text x="33" y="22.5" class="mono" font-size="12.5" font-weight="600" fill="#e2e8f0">MIT LICENSE · 2026</text>
+    </g>
+
+    <!-- Bottom right: Developed by Nystic Shadow -->
+    <g transform="translate(866, 62)">
+      <rect width="298" height="44" rx="12" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="20" y="27" class="sans" font-size="13.5" fill="#94a3b8">Developed by</text>
+      <text x="115" y="27" class="sans" font-size="15" font-weight="800" fill="url(#creditGrad)">Nystic Shadow</text>
+      <circle class="dot" cx="274" cy="22" r="4.5" fill="#a5b4fc"/>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="126" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+</svg>

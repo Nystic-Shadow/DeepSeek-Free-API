@@ -1,0 +1,19 @@
+services:
+  deepseek-proxy:
+    build: .
+    container_name: deepseek-proxy
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+    ports:
+      # Bound to localhost for Nginx/Caddy HTTPS reverse proxy.
+      # Change to "${PORT:-3000}:${PORT:-3000}" only if exposing directly.
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    # Uncomment if you need cookies.json for Cloudflare challenges:
+    # volumes:
+    #   - ./cookies.json:/app/cookies.json:ro

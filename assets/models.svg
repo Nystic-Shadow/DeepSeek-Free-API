@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="1200" height="210" role="img" aria-label="Supported Model Variants">
+  <defs>
+    <linearGradient id="mwrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b16"/>
+      <stop offset="100%" stop-color="#0b1222"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+      .blink { animation: bl 2.2s ease-in-out infinite; }
+      @keyframes bl {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="208" rx="18" fill="url(#mwrap)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="36" y="36" class="mono" font-size="12" font-weight="700" fill="#7dd3fc" letter-spacing="1.4">EXPOSED MODEL IDS · GET /v1/models</text>
+
+  <!-- Card 1 -->
+  <g transform="translate(36, 56)">
+    <rect width="270" height="126" rx="13" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
+    <circle cx="22" cy="24" r="5" fill="#38bdf8"/>
+    <text x="36" y="29" class="mono" font-size="12" font-weight="700" fill="#7dd3fc">DEFAULT</text>
+    <text x="20" y="60" class="mono" font-size="13.5" font-weight="700" fill="#f8fafc">deepseek-v4.1-flash</text>
+    <text x="20" y="84" class="sans" font-size="12.5" fill="#94a3b8">Fastest general mode. Toggle</text>
+    <text x="20" y="102" class="sans" font-size="12.5" fill="#94a3b8">thinking or search per request.</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(322, 56)">
+    <rect width="270" height="126" rx="13" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.5" stroke-width="1.4"/>
+    <circle class="blink" cx="22" cy="24" r="5" fill="#818cf8"/>
+    <text x="36" y="29" class="mono" font-size="12" font-weight="700" fill="#a5b4fc">THINKING ON</text>
+    <text x="20" y="60" class="mono" font-size="12" font-weight="700" fill="#f8fafc">deepseek-v4.1-flash-thinking</text>
+    <text x="20" y="84" class="sans" font-size="12.5" fill="#94a3b8">Always reasons first. Great for</text>
+    <text x="20" y="102" class="sans" font-size="12.5" fill="#94a3b8">Cline, OpenCode &amp; debugging.</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(608, 56)">
+    <rect width="270" height="126" rx="13" fill="#0f172a" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.4"/>
+    <circle class="blink" cx="22" cy="24" r="5" fill="#34d399"/>
+    <text x="36" y="29" class="mono" font-size="12" font-weight="700" fill="#6ee7b7">SEARCH ON</text>
+    <text x="20" y="60" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">deepseek-v4.1-flash-web-search</text>
+    <text x="20" y="84" class="sans" font-size="12.5" fill="#94a3b8">Live web search enabled by</text>
+    <text x="20" y="102" class="sans" font-size="12.5" fill="#94a3b8">default for up-to-date answers.</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(894, 56)">
+    <rect width="270" height="126" rx="13" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.5" stroke-width="1.4"/>
+    <circle class="blink" cx="22" cy="24" r="5" fill="#f472b6"/>
+    <text x="36" y="29" class="mono" font-size="12" font-weight="700" fill="#f9a8d4">THINK + SEARCH</text>
+    <text x="20" y="60" class="mono" font-size="10.6" font-weight="700" fill="#f8fafc">deepseek-v4.1-flash-thinking-search</text>
+    <text x="20" y="84" class="sans" font-size="12.5" fill="#94a3b8">Deep reasoning plus live web</text>
+    <text x="20" y="102" class="sans" font-size="12.5" fill="#94a3b8">search enabled automatically.</text>
+  </g>
+</svg>
